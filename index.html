@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>大決戦！ Shadow Arena</title>
+    <link rel="stylesheet" href="./style.css?v=mobile-pad-4" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="2D fighting game"></canvas>
+      <div id="rotate-overlay" aria-hidden="true">
+        <div class="rotate-card">
+          <div class="rotate-title">横向きでプレイしてください</div>
+          <div class="rotate-text">全画面表示と横画面に切り替えてから再開します。</div>
+        </div>
+      </div>
+
+      <div id="menu-ui" aria-label="Menu screens">
+        <section id="title-screen" class="menu-screen">
+          <div class="title-overlay">
+            <button id="start-button" class="menu-action" type="button">PRESS START</button>
+            <div class="title-hint">何かボタンを押すとキャラ選択へ</div>
+          </div>
+        </section>
+
+        <section id="select-screen" class="menu-screen hidden">
+          <div class="select-card">
+            <div class="select-header">
+              <div>
+                <div class="series-tag">CHARACTER SELECT</div>
+                <h2>操作キャラを選択</h2>
+              </div>
+              <button id="back-button" class="menu-ghost" type="button">BACK</button>
+            </div>
+            <div id="select-grid" class="select-grid" aria-label="Character selection"></div>
+            <div class="select-copy">JIN / SHAORAN を選ぶと、そのキャラがプレイヤーになり、もう一方がCPUになります。</div>
+          </div>
+        </section>
+      </div>
+
+      <div id="battle-ui" class="hidden">
+        <header id="hud" aria-label="Battle HUD">
+          <section class="side-hud left">
+            <div id="p-name" class="name">JIN</div>
+            <div class="bar health"><span id="p-health"></span></div>
+          </section>
+
+          <section class="center-hud">
+            <div id="timer">99</div>
+            <div id="round">ROUND 1</div>
+          </section>
+
+          <section class="side-hud right">
+            <div id="e-name" class="name">SHAORAN</div>
+            <div class="bar health"><span id="e-health"></span></div>
+          </section>
+        </header>
+
+          <div id="banner">
+            <div id="banner-title">FIGHT</div>
+          <div id="banner-sub">移動: A/D または ←/→　ジャンプ: W/↑/Space　しゃがみ: S/↓　攻撃: J弱 L強</div>
+        </div>
+
+        <div id="control-guide">移動: A/D または ←/→　ジャンプ: W/↑/Space　しゃがみ: S/↓　攻撃: J弱 L強</div>
+
+        <div id="controls" aria-label="Touch controls">
+          <div class="control-cluster move">
+            <button data-move="left">左</button>
+            <button data-move="right">右</button>
+          </div>
+          <div class="control-cluster attack">
+            <button data-attack="weak">弱</button>
+            <button data-attack="strong">強</button>
+            <button data-move="jump">ジャンプ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./game.js?v=attack-balance-1"></script>
+  </body>
+</html>
